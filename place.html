@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Region Activities</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" crossorigin href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2b8cee",
+              "secondary-teal": "#14b8a6",
+              "background-light": "#ffffff",
+              "background-dark": "#101922",
+            },
+            fontFamily: { display: ["Plus Jakarta Sans", "sans-serif"] },
+            borderRadius: { "2xl": "1rem", xl: "1rem", full: "9999px" },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body { font-family: "Plus Jakarta Sans", sans-serif; min-height: max(884px, 100dvh); }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+      /* Slider */
+      input.vote-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 20px; width: 20px;
+        border-radius: 50%;
+        background: #2b8cee;
+        cursor: pointer;
+        margin-top: -8px;
+        box-shadow: 0 0 0 3px rgba(43, 140, 238, 0.2);
+      }
+      input.vote-slider::-webkit-slider-runnable-track {
+        width: 100%; height: 4px;
+        cursor: pointer;
+        background: #e2e8f0;
+        border-radius: 2px;
+      }
+      input.vote-slider.slider-filled::-webkit-slider-runnable-track {
+        background: linear-gradient(to right, #2b8cee 0%, #2b8cee var(--value, 0%), #e2e8f0 var(--value, 0%), #e2e8f0 100%);
+      }
+    </style>
+  </head>
+
+  <body data-page="place" class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-50 transition-colors duration-200">
+    <div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-2xl">
+      <!-- Header -->
+      <div class="relative w-full h-80 shrink-0">
+        <div class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between p-4 pt-6 bg-gradient-to-b from-black/50 to-transparent">
+          <button id="backBtn" class="flex items-center justify-center size-10 rounded-full bg-white/20 backdrop-blur-md text-white hover:bg-white/30 transition-colors">
+            <span class="material-symbols-outlined">arrow_back</span>
+          </button>
+          <button id="footerExportBtnTop" class="px-4 py-2 rounded-full bg-white/20 backdrop-blur-md text-white font-bold hover:bg-white/30 transition-colors">
+            Export CSV
+          </button>
+        </div>
+
+        <div id="placeHero" class="absolute inset-0 z-0 bg-cover bg-center">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 w-full p-6 z-10">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded-full bg-secondary-teal/90 text-white text-xs font-bold uppercase tracking-wide backdrop-blur-sm">Region</span>
+            <div class="flex items-center gap-1 text-white/90 text-xs font-medium">
+              <span class="material-symbols-outlined text-[16px]">location_on</span>
+              Philippines
+            </div>
+          </div>
+          <h1 id="placeTitle" class="text-white text-4xl font-extrabold tracking-tight leading-tight">Bohol</h1>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="flex-1 flex flex-col -mt-4 bg-background-light dark:bg-background-dark rounded-t-3xl z-10 relative px-5 pt-8 pb-28 gap-6">
+        <div>
+          <h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Itinerary Suggestions</h2>
+          <p id="placeSub" class="text-slate-500 dark:text-slate-400 text-sm mt-1">Rate each activity 1–10.</p>
+        </div>
+
+        <div id="activitiesList"></div>
+      </div>
+
+      <!-- Sticky footer -->
+      <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 px-5 py-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-slate-500 dark:text-slate-400">Overall progress</div>
+            <div id="footerProgressText" class="text-sm font-extrabold text-slate-900 dark:text-white">0/0 total activities voted</div>
+          </div>
+          <button id="footerExportBtn" class="px-4 py-3 rounded-2xl bg-primary text-white font-extrabold text-sm hover:bg-blue-600 transition-colors">
+            Export CSV
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+    <script>
+      // tie top export button to footer export button logic
+      document.addEventListener("DOMContentLoaded", () => {
+        const top = document.getElementById("footerExportBtnTop");
+        const bottom = document.getElementById("footerExportBtn");
+        if (top && bottom) top.addEventListener("click", () => bottom.click());
+      });
+    </script>
+  </body>
+</html>
